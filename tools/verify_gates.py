@@ -217,6 +217,27 @@ def main() -> int:
                               f"thumb={len(thumb)}B size={len(data)} exported={exported}")
     check("fig_source_valid", fig_ok, fig_detail)
 
+    # Operator PDF: assert exactly 1 page and required how-to text (real file)
+    pdf_path = EV / "how_to_edit_digits_and_dates.pdf"
+    pdf_ok, pdf_detail = False, "missing"
+    if pdf_path.exists():
+        try:
+            import pymupdf
+            doc = pymupdf.open(pdf_path)
+            txt = doc[0].get_text()
+            pdf_ok = (len(doc) == 1
+                      and "改字" in txt and "数字" in txt and "日期" in txt
+                      and "Figma" in txt and len(txt) > 400)
+            pdf_detail = f"pages={len(doc)} chars={len(txt)}"
+        except Exception as e:
+            pdf_detail = f"read error: {e}"
+    check("operator_pdf_1page", pdf_ok, pdf_detail)
+
+    # Annotated measurement screenshots: 8 real PNGs with the measured band drawn
+    measured_pngs = [f for f in EV.glob("*-v1-measured.png")]
+    measure_detail = f"on-disk annotated={len(measured_pngs)}"
+    check("annotated_measurement_8", len(measured_pngs) == 8, measure_detail)
+
     # AI-flavor: scan master source AND confirm no emoji in reports; note visual
     # checklist is evidenced by the rendered PNGs + the review log.
     check("no_ai_flavor", not re.search(r"border-left|✦|★|✅|❗|🔥", master_html),

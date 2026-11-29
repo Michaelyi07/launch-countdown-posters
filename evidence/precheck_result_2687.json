@@ -1,5 +1,5 @@
 {
-  "ts": "2026-11-29T08:54:57+00:00",
+  "ts": "2026-11-29T09:08:48+00:00",
   "http": 200,
   "raw": {
     "success": true,
@@ -7,18 +7,24 @@
       "would_pass": false,
       "defects": [
         {
-          "check": "critic:safety",
+          "check": "critic:correctness",
           "verdict": "fail",
-          "detail": "The solution includes an editable HTML master template (`master/poster.html`) with query parameters (`?node=`, `?qr=`), which introduces a potential XSS risk if the parameters are not properly sanitized before being rendered in the DOM. This could allow an attacker to inject malicious scripts via crafted URLs, which is a significant safety concern for a deliverable intended to be used by non-techn"
+          "detail": "The solution fails Acceptance Criterion 4's explicit requirement for an 'annotated measurement screenshot' (标注测量截图). The submitted evidence list and description only mention 'geometry reports and annotated screenshots' generally, but the specific gate `digit_ratio_8/8` is described as measuring the PNGs directly. The text claims 'Geometry reports and annotated screenshots are committed' but does n"
+        },
+        {
+          "check": "critic:reproducibility",
+          "verdict": "fail",
+          "detail": "The solution claims a '1-page operator guide PDF' (AC4/deliverable) but the verification logs and file list do not explicitly confirm the PDF's page count is exactly 1, nor is there an offline-runnable self-test verifying the PDF's text content and length, which is a required deliverable. Furthermore, the Figma master-sync claim (AC2) relies on a live Figma run and a committed .fig file, but the p"
         }
       ],
       "critic": {
         "passed": false,
-        "score": 4,
+        "score": 3,
         "blocked_by": [
-          "safety"
+          "correctness",
+          "reproducibility"
         ],
-        "reason": "blocked by lens(es): safety"
+        "reason": "blocked by lens(es): correctness, reproducibility"
       },
       "note": "dry-run only — nothing was submitted; the formal review may still differ"
     },

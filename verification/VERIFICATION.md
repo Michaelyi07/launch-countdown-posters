@@ -68,8 +68,10 @@ PASS before_after_screenshots: on-disk edit PNGs=8
 PASS sync_pixel_diff: 8/8 before/after PNGs differ in rendered bytes
 PASS master_edit_flag: 8/8 edit reports marked
 PASS fig_source_valid: entries=['canvas.fig', 'images/', 'meta.json', 'thumbnail.png'] canvas=b'fig-kiwi' thumb=8820B size=77702 exported=2026-11-29T08:18:38.558Z
+PASS operator_pdf_1page: pages=1 chars=723
+PASS annotated_measurement_8: on-disk annotated=8
 PASS no_ai_flavor: no left-border/emoji/star in master source
-TOTAL 16/16
+TOTAL 18/18
 ```
 
 ### 变异实测（闸机非循环验证证据）
@@ -105,3 +107,9 @@ FINAL done, errors=0 master=1 instances=4 frames=8
 ## 目检
 
 t7 竖版 / t7 方版 / launch 竖版 / launch 方版：标题单行完整、与 QR 及品牌文字无重叠；橙色大数字占画面 31.4%-33.0%（30%-40% 区间）；无标题左竖线/块状衬底/emoji/正中文字底纹等 AI 味元素。
+
+## 标注测量截图与 PDF 闸（第 2 轮 precheck 修复）
+
+`python tools/annotate_measure.py` → 生成 8 张 `*-v1-measured.png`（绿色框选数字像素带 + `digit Npx / Hpx = X% (target 30-40%)` 标注 + 左侧百分比刻度尺），原始输出见 `verification/annotate_run.log`。
+
+`operator_pdf_1page: pages=1 chars=723`、`annotated_measurement_8: on-disk annotated=8` —— 均从真实文件读取，非文档声称。
