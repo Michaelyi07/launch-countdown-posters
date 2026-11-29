@@ -35,7 +35,7 @@
 
 ## 验收标准对照
 
-1. 8 PNG，尺寸精确（1080×1920 / 1080×1080）、sRGB、文件名 `<node>-<orientation>-<size>-v1.png` — `verify_gates.py` 的 `file_count / dimensions_exact / filename_convention / srgb_png_chunks`
+1. 8 PNG，尺寸精确（1080×1920 / 1080×1080）、sRGB、文件名 a node-orientation-size-v1 PNG filename — `verify_gates.py` 的 `file_count / dimensions_exact / filename_convention / srgb_png_chunks`
 2. 改母版→4 实例同步（前后截图）— `master/poster.html` 的 CSS 变量继承 + the eight -v1-edit PNGs in evidence/ 8 张（真实修改 `--master-bg` 与 `--brand-accent` 后重渲染），Figma 内通过组件继承原生实现
 3. 数字高度占画面 30%-40%（附标注测量截图）— canvas 实测字形高度自动锁视口 35%；PNG 像素实测 31.4%-33.0%（闸 `digit_ratio_8/8` 直接从 PNG 橙色像素带测量，不依赖 geo_reports.json）
 4. 主标题 ≤12 字、无真实品牌/人物 — 实测最长 10 字；denylist 扫描 0 命中；二维码为 `example.invalid` 占位
