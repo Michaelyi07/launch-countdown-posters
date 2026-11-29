@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{font:12px/1.6 Consolas,monospace;background:#fff;color:#1F2A44;margin:0;padding:12px;min-width:320px}
+#log{max-height:320px;overflow:auto;white-space:pre-wrap}
+b{color:#E4572E}
+</style></head><body>
+<b>S4-BRAND-010 Countdown Builder</b>
+<div id="log">Ready. Building 1 master + 4 instances + 8 exports…</div>
+<script>
+const log = document.getElementById('log');
+onmessage = (e) => {
+  const m = e.data;
+  if (m.type === 'log') { log.textContent += '\n' + m.msg; }
+  if (m.type === 'fail') { log.textContent += '\nFAILED: ' + m.msg; }
+  if (m.type === 'done') {
+    const p = m.payload;
+    log.textContent += '\nFINAL done, errors=' + p.errors.length +
+      '\nmaster=' + p.master + '\ninstances=' + p.instances.length +
+      '\nexports=' + p.exports.length;
+  }
+};
+</script></body></html>

@@ -1,0 +1,35 @@
+== render 4 nodes x 2 specs ==
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1920
+PASS t7     portrait ratio=0.3501 title_len=10 png=t7-portrait-1080x1920-v1.png
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1080
+PASS t7     square   ratio=0.3503 title_len=10 png=t7-square-1080x1080-v1.png
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1920
+PASS t3     portrait ratio=0.3506 title_len=10 png=t3-portrait-1080x1920-v1.png
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1080
+PASS t3     square   ratio=0.3506 title_len=10 png=t3-square-1080x1080-v1.png
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1920
+PASS t1     portrait ratio=0.3501 title_len=9 png=t1-portrait-1080x1920-v1.png
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1080
+PASS t1     square   ratio=0.3503 title_len=9 png=t1-square-1080x1080-v1.png
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1920
+PASS launch portrait ratio=0.3506 title_len=10 png=launch-portrait-1080x1920-v1.png
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1080
+PASS launch square   ratio=0.3506 title_len=10 png=launch-square-1080x1080-v1.png
+== master-edit sync demo (4 instances x 2 specs) ==
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1920
+edit  t7     portrait bg=True ratio=0.3501
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1080
+edit  t7     square   bg=True ratio=0.3503
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1920
+edit  t3     portrait bg=True ratio=0.3506
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1080
+edit  t3     square   bg=True ratio=0.3506
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1920
+edit  t1     portrait bg=True ratio=0.3501
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1080
+edit  t1     square   bg=True ratio=0.3503
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1920
+edit  launch portrait bg=True ratio=0.3506
+render cmd flags: --force-device-scale-factor=1 --force-color-profile=srgb --window-size=1080,1080
+edit  launch square   bg=True ratio=0.3506
+TOTAL 16 renders, 0 failed: []

@@ -1,0 +1,13 @@
+PASS file_count==8: missing=[]
+PASS dimensions_exact: 8/8 exact
+PASS filename_convention: node-orientation-size-v1.png
+PASS srgb_export: srgb flag in real render log
+PASS digit_ratio_8/8: min=0.3501 max=0.3506
+PASS title_len<=12: max=10
+PASS titles_match_brief: 4 titles match order verbatim
+PASS real_brand_hits==0: hits=[]
+PASS qr_placeholder: placeholder URL in spec/master
+PASS before_after_screenshots: 8/8 before/after PNGs
+PASS sync_master_edit: 8/8 edit=true, unique base hashes=8
+PASS no_ai_flavor: no left-border/emoji/star in master
+TOTAL 12/12

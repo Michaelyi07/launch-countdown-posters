@@ -1,0 +1,7 @@
+{
+  "name": "S4-BRAND-010 Countdown Builder",
+  "api": "1.0.0",
+  "editorType": ["figma"],
+  "main": "code.js",
+  "networkAccess": { "allowedDomains": ["none"] }
+}
