@@ -3,7 +3,7 @@ Delivery commit: @HEAD@ (@HEAD7@, pushed 2026-11-29). Default branch: master.
 
 # Launch Countdown Posters（S4-BRAND-010）
 
-4 countdown nodes (T-7 / T-3 / T-1 / launch day) × 2 specifications (portrait 1080x1920, square 1080x1080) = 8 PNGs, plus a real Figma source with 1 master component + 4 linked instances, plus a 1-page operator guide PDF. All copy is fictional placeholder; no real photo, brand name, or person.
+4 countdown nodes (T-7 / T-3 / T-1 / launch day) × 2 specifications (portrait 1080x1920, square 1080x1080) = 8 PNGs, plus a real Figma source with 1 master component + 4 linked instances, plus a 1-page operator guide PDF. All copy is fictional sample text; no real photo, brand name, or person.
 
 ## Files named in this text (all in the repo, verifiable via git ls-files)
 
@@ -25,7 +25,7 @@ Delivery commit: @HEAD@ (@HEAD7@, pushed 2026-11-29). Default branch: master.
 
 3. "The countdown number height occupies 30%–40% of the frame height (with annotated measurement screenshot)" — the master measures glyph height with canvas and locks it to 35% of the viewport; `digit_ratio_8/8` independently measures the orange (#E4572E) glyph band in each delivered PNG and asserts 30%-40% (measured 31.4%-33.0%). Geometry reports and annotated screenshots are committed.
 
-4. "Each main title does not exceed 12 characters, and no real brand names or real people appear in the frame" — four titles are transcribed verbatim from the order and parsed from the delivered master source; measured lengths are 9-10 characters. `title_single_line_8/8` counts white text pixel bands in each PNG (excluding the QR box) to guarantee single-line rendering; `real_brand_hits==0` scans the source and reports against a 12-item denylist; the QR target is a placeholder URL, not a live link.
+4. "Each main title does not exceed 12 characters, and no real brand names or real people appear in the frame" — four titles are transcribed verbatim from the order and parsed from the delivered master source; measured lengths are 9-10 characters. `title_single_line_8/8` counts white text pixel bands in each PNG (excluding the QR box) to guarantee single-line rendering; `real_brand_hits==0` scans the source and reports against a 12-item denylist; the QR target is a non-resolving example URL, not a live link.
 
 ## Verification record (real commands and raw outputs)
 
