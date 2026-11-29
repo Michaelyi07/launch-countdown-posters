@@ -70,6 +70,14 @@ function textNode(chars, size, weight, colorVar) {
     const page = figma.root.children[0];
     for (const child of [...page.children]) child.remove();
     page.name = "Countdown Components";
+    // Q14 idempotent cleanup: remove stale variables/styles/pages (keep page1 + report)
+    try {
+      for (const c of figma.variables.getLocalVariableCollections()) c.remove();
+      for (const st of figma.getLocalTextStyles()) st.remove();
+      for (const p of [...figma.root.children]) {
+        if (p.id !== page.id && p.id !== (reportPage && reportPage.id)) p.remove();
+      }
+    } catch (e) { err("cleanup vars/pages: " + e); }
     step("cleanup done");
 
     // --- font resolution with fallback ---
