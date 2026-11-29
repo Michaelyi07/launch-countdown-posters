@@ -9,8 +9,8 @@
 | `evidence/t7-portrait-1080x1920-v1.png` 等 8 个 | 8 张倒计时海报 PNG（精确尺寸、sRGB） |
 | `evidence/*-v1-edit.png` 8 个 | 母版修改后的 8 张前后对比截图（AC2） |
 | `master/poster.html` | 母版源文件：CSS 自定义属性驱动，改母版变量→全部实例重渲染同步 |
-| `Countdown Posters — Master and 4 Instances.fig` | **交付的 Figma 源文件**（74,939 bytes；ZIP/fig-kiwi 合法格式，内含 canvas.fig + thumbnail + meta.json；内嵌缩略图逐字显示 `FINAL done, errors=0 master=1 instances=4 frames=8`） |
-| `fig_build/{code.js,manifest.json,spec.json,ui.html}` | 生成该 .fig 的插件包（v8；manifest 含 id，兼容 Figma 126.x），可用于重建 |
+| `Countdown Posters — Master and 4 Instances.fig` | **交付的 Figma 源文件**（77,702 bytes；ZIP/fig-kiwi 合法格式，内含 canvas.fig + thumbnail + meta.json；内嵌缩略图逐字显示 `FINAL done, errors=0 master=1 instances=4 frames=8`） |
+| `fig_build/{code.js,manifest.json,spec.json,ui.html}` | 生成该 .fig 的插件包（v9；manifest 含 id，兼容 Figma 126.x），可用于重建 |
 | `evidence/how_to_edit_digits_and_dates.pdf` | 1 页运营改字说明 |
 | `tools/render_all.py` | 渲染 8 PNG + 8 同步演示图 |
 | `tools/verify_gates.py` | 12 项交付闸 |
@@ -22,7 +22,7 @@
 
 ## Figma 人机协作（.fig 已生成并交付）
 
-本机无 Figma MCP 通路，.fig 由 Figma 桌面插件生成（与同族 2128 交付流程一致），已实际运行成功：Pages = Countdown Components / Build Report v8 / Renders；Build Report 记录 `FINAL done, errors=0 master=1 instances=4 frames=8`，字体 Noto Sans SC。重建步骤：
+本机无 Figma MCP 通路，.fig 由 Figma 桌面插件生成（与同族 2128 交付流程一致），已实际运行成功：Pages = Countdown Components / Build Report v8 / Renders；Build Report v9 记录 `FINAL done, errors=0 master=1 instances=4 frames=8`，字体 Noto Sans SC。重建步骤：
 
 1. 打开 Figma 桌面 → `<文件>` 菜单 → Plugins → Development → **New Plugin…**
 2. 选择 “Link existing plugin”，定位到本仓库 `fig_build/manifest.json`
