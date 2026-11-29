@@ -1,4 +1,4 @@
-// S4-BRAND-010 Countdown Poster Builder — Figma plugin (robust).
+// S4-BRAND-010 Countdown Poster Builder — Figma plugin v3 (robust).
 // Builds 1 master component + 4 instances + 8 render frames + a build report.
 // Every step logs to the Build Report PAGE (not just the plugin UI), so a
 // failure is always visible even after the plugin panel closes.
@@ -37,8 +37,8 @@ function step(msg) {
   ui(msg);
   try {
     if (!reportPage) {
-      reportPage = figma.root.children.find(p => p.name === "Build Report") || figma.createPage();
-      reportPage.name = "Build Report";
+      reportPage = figma.root.children.find(p => p.name === "Build Report v3") || figma.createPage();
+      reportPage.name = "Build Report v3";
     }
     if (!reportText) {
       reportText = figma.createText();
@@ -66,7 +66,7 @@ function textNode(chars, size, weight, colorVar) {
 
 (async function build() {
   try {
-    step("START");
+    step("START v3 robust (font-fallback + live log)");
     const page = figma.root.children[0];
     for (const child of [...page.children]) child.remove();
     page.name = "Countdown Components";
