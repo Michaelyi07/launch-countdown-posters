@@ -1,4 +1,4 @@
-// S4-BRAND-010 Countdown Poster Builder — Figma plugin v4 (robust).
+// S4-BRAND-010 Countdown Poster Builder — Figma plugin v5 (robust).
 // Builds 1 master component + 4 instances + 8 render frames + a build report.
 // Every step logs to the Build Report PAGE (not just the plugin UI), so a
 // failure is always visible even after the plugin panel closes.
@@ -70,12 +70,16 @@ function textNode(chars, size, weight, colorVar) {
 
 (async function build() {
   try {
+    // Q14 order: load a guaranteed font FIRST, then create the live report page.
+    try { await figma.loadFontAsync({ family: "Inter", style: "Regular" }); FAM = "Inter"; }
+    catch (e) { errors.push("Inter fallback: " + e); }
     ensureReportPage();
-    step("START v4 (report page forced + yield)");
+    step("START v5 (font-first, live report)");
+
     const page = figma.root.children[0];
     for (const child of [...page.children]) child.remove();
     page.name = "Countdown Components";
-    // Q14 idempotent cleanup: remove stale variables/styles/pages (keep page1 + report)
+    // Q14 idempotent cleanup (keep page1 + report page)
     try {
       for (const c of figma.variables.getLocalVariableCollections()) c.remove();
       for (const st of figma.getLocalTextStyles()) st.remove();
@@ -85,16 +89,15 @@ function textNode(chars, size, weight, colorVar) {
     } catch (e) { err("cleanup vars/pages: " + e); }
     step("cleanup done");
 
-    // --- font resolution with fallback ---
+    // upgrade to a CJK font when available; keep Inter as fallback
     for (const family of SPEC.fontCandidates) {
       try {
         await figma.loadFontAsync({ family, style: "Regular" });
         await figma.loadFontAsync({ family, style: "Bold" });
         FAM = family;
         break;
-      } catch (e) { /* try next */ }
+      } catch (e) { /* keep Inter */ }
     }
-    if (!FAM) { err("NO_FONT_AVAILABLE: " + SPEC.fontCandidates.join(",")); }
     step("font resolved: " + FAM);
 
     // --- variables ---
