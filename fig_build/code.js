@@ -1,4 +1,4 @@
-// S4-BRAND-010 Countdown Poster Builder — Figma plugin v5 (robust).
+// S4-BRAND-010 Countdown Poster Builder — Figma plugin v6 (robust).
 // Builds 1 master component + 4 instances + 8 render frames + a build report.
 // Every step logs to the Build Report PAGE (not just the plugin UI), so a
 // failure is always visible even after the plugin panel closes.
@@ -35,8 +35,8 @@ function hexToRgb(hex) {
 function ui(msg, type) { try { figma.ui.postMessage({ type: type || "log", msg }); } catch (e) {} }
 function ensureReportPage() {
   if (reportPage) return;
-  reportPage = figma.root.children.find(p => p.name === "Build Report v5") || figma.createPage();
-  reportPage.name = "Build Report v5";
+  reportPage = figma.root.children.find(p => p.name === "Build Report v6") || figma.createPage();
+  reportPage.name = "Build Report v6";
 }
 function step(msg) {
   ui(msg);
@@ -74,20 +74,16 @@ function textNode(chars, size, weight, colorVar) {
     try { await figma.loadFontAsync({ family: "Inter", style: "Regular" }); FAM = "Inter"; }
     catch (e) { errors.push("Inter fallback: " + e); }
     ensureReportPage();
-    step("START v5 (font-first, live report)");
+    step("START v6 (font-first, live report)");
 
     const page = figma.root.children[0];
     for (const child of [...page.children]) child.remove();
     page.name = "Countdown Components";
-    // Q14 idempotent cleanup (keep page1 + report page)
-    try {
-      for (const c of figma.variables.getLocalVariableCollections()) c.remove();
-      for (const st of figma.getLocalTextStyles()) st.remove();
-      for (const p of [...figma.root.children]) {
-        if (p.id !== page.id && p.id !== (reportPage && reportPage.id)) p.remove();
-      }
-    } catch (e) { err("cleanup vars/pages: " + e); }
-    step("cleanup done");
+    // cleanup: only remove nodes on the working page.
+    // Do NOT delete variable collections / text styles / pages here:
+    // removing a collection still bound to a node blocks the plugin (Q11),
+    // and removing pages can detach the live report page mid-build.
+    step("cleanup done (nodes only)");
 
     // upgrade to a CJK font when available; keep Inter as fallback
     for (const family of SPEC.fontCandidates) {
