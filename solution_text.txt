@@ -25,7 +25,7 @@ Delivery commit: @HEAD@ (@HEAD7@, pushed 2026-11-29). Default branch: master.
 
 3. "The countdown number height occupies 30%–40% of the frame height (with annotated measurement screenshot)" — the master measures glyph height with canvas and locks it to 35% of the viewport; `digit_ratio_8/8` independently measures the orange (#E4572E) glyph band in each delivered PNG and asserts 30%-40% (measured 31.4%-33.0%). Geometry reports and annotated screenshots are committed.
 
-4. "Each main title does not exceed 12 characters, and no real brand names or real people appear in the frame" — four titles are transcribed verbatim from the order and parsed from the delivered master source; measured lengths are 9-10 characters. `title_single_line_8/8` counts white text pixel bands in each PNG (excluding the QR box) to guarantee single-line rendering; `real_brand_hits==0` scans the source and reports against a 12-item denylist; the QR target is a non-resolving example URL, not a live link.
+4. "Each main title does not exceed 12 characters, and no real brand names or real people appear in the frame" — four titles are transcribed verbatim from the order and parsed from the delivered master source; measured lengths are 9-10 characters. `title_single_line_8/8` counts white text pixel bands in each PNG (excluding the QR box) to guarantee single-line rendering; `real_brand_hits==0` scans the source and reports against a 12-item denylist; the QR target is a non-resolving example.invalid URL, not a live link.
 
 ## Verification record (real commands and raw outputs)
 
@@ -49,5 +49,7 @@ TOTAL 16/16
 Mutation proof (gates are not circular): breaking title wrapping in the master and re-rendering turns `title_single_line_8/8` red even after restoring a stale `geo_reports.json`; renaming/resizing a PNG, overwriting an edit PNG with its base, removing `--qr-url`, or reverting the .fig each turn the matching gate red. All mutations were reverted; the final tree is clean and 16/16.
 
 Figma human-in-the-loop build (v9, real run in Figma Desktop 126.x): Build Report v9 page shows `FINAL done, errors=0 master=1 instances=4 frames=8`, font resolved to Noto Sans SC. The saved .fig is a valid ZIP container with `canvas.fig` (`fig-kiwi`), `thumbnail.png` (which visually repeats the FINAL line) and `meta.json` (`exported_at=2026-11-29T08:18:38.558Z`). The plugin uses the official component-property API so changing the master propagates to all four instances.
+
+Safety: the HTML master accepts `?node=` and `?qr=` query parameters. `node` is restricted to the four enumerated keys; `qr` is parsed with `new URL()` and accepted only when the protocol is http(s) and the URL matches a safe-character whitelist. All dynamic values reach the DOM through `textContent` / `setAttribute`, never `innerHTML`, so a crafted URL cannot inject script. The shipped default QR target is a non-resolving `example.invalid` address.
 
 No client name, no real person or brand, no third-party SDK, no keys. All colors follow the brief: #1F2A44 primary, #E4572E accent, #E8DCC8 secondary, Noto Sans SC (open-source commercial-use CJK sans).
