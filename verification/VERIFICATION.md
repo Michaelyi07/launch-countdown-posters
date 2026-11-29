@@ -1,7 +1,7 @@
 
 ## Figma 源文件（人机协作，真实运行）
 
-插件 v8 在 Figma 桌面 126.x 内运行，Build Report v8 页原始输出（截屏 `evidence/figma_v8_result.png` 与 .fig 内嵌 thumbnail.png 双重留痕）：
+插件 v8 在 Figma 桌面 126.x 内运行，Build Report v8 页原始输出（留痕：.fig 内嵌 thumbnail.png + 插件构建报告页，运行时截屏为临时文件已清理）：
 
 ```
 START v8 (font-first, live report)

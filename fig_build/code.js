@@ -1,4 +1,4 @@
-// S4-BRAND-010 Countdown Poster Builder — Figma plugin v8 (robust).
+// S4-BRAND-010 Countdown Poster Builder — Figma plugin v9 (robust).
 // Builds 1 master component + 4 instances + 8 render frames + a build report.
 // Every step logs to the Build Report PAGE (not just the plugin UI), so a
 // failure is always visible even after the plugin panel closes.
@@ -35,8 +35,8 @@ function hexToRgb(hex) {
 function ui(msg, type) { try { figma.ui.postMessage({ type: type || "log", msg }); } catch (e) {} }
 function ensureReportPage() {
   if (reportPage) return;
-  reportPage = figma.root.children.find(p => p.name === "Build Report v8") || figma.createPage();
-  reportPage.name = "Build Report v8";
+  reportPage = figma.root.children.find(p => p.name === "Build Report v9") || figma.createPage();
+  reportPage.name = "Build Report v9";
 }
 function step(msg) {
   ui(msg);
@@ -74,7 +74,7 @@ function textNode(chars, size, weight, colorVar) {
     try { await figma.loadFontAsync({ family: "Inter", style: "Regular" }); FAM = "Inter"; }
     catch (e) { errors.push("Inter fallback: " + e); }
     ensureReportPage();
-    step("START v8 (font-first, live report)");
+    step("START v9 (font-first, live report)");
 
     const page = figma.root.children[0];
     for (const child of [...page.children]) child.remove();
@@ -131,10 +131,15 @@ function textNode(chars, size, weight, colorVar) {
       }
       // expose the 3 variable text layers as component properties (official API)
       // returns names suffixed with #<id>; bind child via componentPropertyReferences
+      const qrLabel = textNode("https://example.invalid/placeholder-qr", 14, 500, "color.brand.primary");
+      qrLabel.name = "layer:qr-url";
+      qrLabel.x = 96; qrLabel.y = 1820;
+      master.appendChild(qrLabel);
       const layerProps = [
         ["layer:digit", "Digit", "7"],
         ["layer:date", "Date", "T-7"],
-        ["layer:title", "Title", "企业档案，帮你整理好"]
+        ["layer:title", "Title", "企业档案，帮你整理好"],
+        ["layer:qr-url", "QR URL", "https://example.invalid/placeholder-qr"]
       ];
       for (const [layerName, propLabel, def] of layerProps) {
         try {
@@ -149,7 +154,6 @@ function textNode(chars, size, weight, colorVar) {
       qr.name = "layer:qr";
       qr.x = 852; qr.y = 1692; qr.resize(132, 132);
       qr.fills = [{ type: "SOLID", color: hexToRgb("#FFFFFF") }];
-      try { qr.setPluginData("placeholder_url", "https://example.invalid/placeholder-qr"); } catch (e) {}
       master.appendChild(qr);
       page.appendChild(master);
       step("master done");
@@ -170,6 +174,7 @@ function textNode(chars, size, weight, colorVar) {
             if (pn["layer:digit"]) patch[pn["layer:digit"]] = node.digit;
             if (pn["layer:date"]) patch[pn["layer:date"]] = node.date;
             if (pn["layer:title"]) patch[pn["layer:title"]] = node.title;
+            if (pn["layer:qr-url"]) patch[pn["layer:qr-url"]] = (node.qr || "https://example.invalid/placeholder-qr");
             if (Object.keys(patch).length) inst.setProperties(patch);
           } catch (e) { err("instance props " + node.key + ": " + e); }
           page.appendChild(inst);
