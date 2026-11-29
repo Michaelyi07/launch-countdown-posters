@@ -35,8 +35,8 @@ function hexToRgb(hex) {
 function ui(msg, type) { try { figma.ui.postMessage({ type: type || "log", msg }); } catch (e) {} }
 function ensureReportPage() {
   if (reportPage) return;
-  reportPage = figma.root.children.find(p => p.name === "Build Report v4") || figma.createPage();
-  reportPage.name = "Build Report v4";
+  reportPage = figma.root.children.find(p => p.name === "Build Report v5") || figma.createPage();
+  reportPage.name = "Build Report v5";
 }
 function step(msg) {
   ui(msg);
