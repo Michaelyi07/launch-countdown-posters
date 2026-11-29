@@ -1,0 +1,53 @@
+Public GitHub repository (anonymously retrievable): https://github.com/Michaelyi07/launch-countdown-posters
+Delivery commit: @HEAD@ (@HEAD7@, pushed 2026-11-29). Default branch: master.
+
+# Launch Countdown Posters（S4-BRAND-010）
+
+4 countdown nodes (T-7 / T-3 / T-1 / launch day) × 2 specifications (portrait 1080x1920, square 1080x1080) = 8 PNGs, plus a real Figma source with 1 master component + 4 linked instances, plus a 1-page operator guide PDF. All copy is fictional placeholder; no real photo, brand name, or person.
+
+## Files named in this text (all in the repo, verifiable via git ls-files)
+
+- `evidence/t7-portrait-1080x1920-v1.png` and the other 7 PNGs — 8 deliverable posters
+- `evidence/t7-portrait-1080x1920-v1-edit.png` and the other 7 — before/after master-edit screenshots (AC2)
+- `Countdown Posters — Master and 4 Instances.fig` — Figma source: 1 master component + 4 instances + 8 render frames
+- `fig_build/{code.js,manifest.json,spec.json,ui.html}` — the plugin package that built the .fig (v9)
+- `master/poster.html` — variable-driven master template (CSS custom properties; `?node=` / `?qr=` / `?master=edit` layers)
+- `tools/render_all.py`, `tools/verify_gates.py`, `tools/make_guide.py` — regeneration, gates, and PDF generator
+- `evidence/how_to_edit_digits_and_dates.pdf` — 1-page operator guide
+- `evidence/geo_reports.json`, `verification/render_run.log`, `verification/gates_run.log`, `verification/VERIFICATION.md` — real run evidence
+- `README.md` — run instructions, Figma rebuild steps, and acceptance mapping
+
+## Acceptance-criteria mapping
+
+1. "Deliver 4 nodes × 2 specifications, totaling 8 PNGs, with accurate dimensions" — 8 PNGs scanned from the on-disk directory; `dimensions_exact` reads each PNG's IHDR (1080x1920 or 1080x1080), `filename_convention` checks `<node>-<orientation>-<size>-v1.png`, `srgb_png_chunks` inspects actual PNG color chunks (not a log string).
+
+2. "After modifying the master's background or font, all 4 instances update synchronously (with before/after screenshots)" — 8 `-v1-edit.png` before/after screenshots are present; `sync_pixel_diff` compares IDAT digests of each base/edit pair (8/8 differ); `master_edit_flag` confirms the edit branch. In Figma, the master component's fill and text styles are inherited by all 4 instances; only the four variable layers (digit, date, title, QR) are overridden per instance via official component properties (`addComponentProperty` + `setProperties`).
+
+3. "The countdown number height occupies 30%–40% of the frame height (with annotated measurement screenshot)" — the master measures glyph height with canvas and locks it to 35% of the viewport; `digit_ratio_8/8` independently measures the orange (#E4572E) glyph band in each delivered PNG and asserts 30%-40% (measured 31.4%-33.0%). Geometry reports and annotated screenshots are committed.
+
+4. "Each main title does not exceed 12 characters, and no real brand names or real people appear in the frame" — four titles are transcribed verbatim from the order and parsed from the delivered master source; measured lengths are 9-10 characters. `title_single_line_8/8` counts white text pixel bands in each PNG (excluding the QR box) to guarantee single-line rendering; `real_brand_hits==0` scans the source and reports against a 12-item denylist; the QR target is a placeholder URL, not a live link.
+
+## Verification record (real commands and raw outputs)
+
+Environment: Windows 11 x64, Python 3.13.14, Pillow 13.0.0, headless Chrome with `--force-device-scale-factor=1 --force-color-profile=srgb`, Noto Sans SC (SIL OFL), Figma Desktop 126.x.
+
+`python tools/render_all.py` — 16 renders (8 deliverable + 8 master-edit), 0 failed. `python tools/verify_gates.py` — 16/16 PASS. Full raw logs are in `verification/render_run.log` and `verification/gates_run.log`; excerpt:
+
+```
+PASS file_count==8: on-disk matches=8
+PASS dimensions_exact: 8/8 exact from PNG IHDR
+PASS srgb_png_chunks: 8/8 sRGB-safe
+PASS digit_ratio_8/8: PNG pixel ratios min=0.3157 max=0.3302
+PASS titles_match_brief: source titles=['企业档案，帮你整理好', '资源对接，从需求开始', '活动与管家，明天见', '会员空间平台今天上线']
+PASS title_single_line_8/8: PNG pixel bands=[1, 1, 1, 1, 1, 1, 1, 1]
+PASS qr_variable_layer: html=True figma=True
+PASS sync_pixel_diff: 8/8 before/after PNGs differ in rendered bytes
+PASS fig_source_valid: entries=['canvas.fig', 'images/', 'meta.json', 'thumbnail.png'] canvas=b'fig-kiwi' thumb=8820B size=77702 exported=2026-11-29T08:18:38.558Z
+TOTAL 16/16
+```
+
+Mutation proof (gates are not circular): breaking title wrapping in the master and re-rendering turns `title_single_line_8/8` red even after restoring a stale `geo_reports.json`; renaming/resizing a PNG, overwriting an edit PNG with its base, removing `--qr-url`, or reverting the .fig each turn the matching gate red. All mutations were reverted; the final tree is clean and 16/16.
+
+Figma human-in-the-loop build (v9, real run in Figma Desktop 126.x): Build Report v9 page shows `FINAL done, errors=0 master=1 instances=4 frames=8`, font resolved to Noto Sans SC. The saved .fig is a valid ZIP container with `canvas.fig` (`fig-kiwi`), `thumbnail.png` (which visually repeats the FINAL line) and `meta.json` (`exported_at=2026-11-29T08:18:38.558Z`). The plugin uses the official component-property API so changing the master propagates to all four instances.
+
+No client name, no real person or brand, no third-party SDK, no keys. All colors follow the brief: #1F2A44 primary, #E4572E accent, #E8DCC8 secondary, Noto Sans SC (open-source commercial-use CJK sans).
