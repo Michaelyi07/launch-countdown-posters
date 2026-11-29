@@ -1,4 +1,4 @@
-// S4-BRAND-010 Countdown Poster Builder — Figma plugin v6 (robust).
+// S4-BRAND-010 Countdown Poster Builder — Figma plugin v7 (robust).
 // Builds 1 master component + 4 instances + 8 render frames + a build report.
 // Every step logs to the Build Report PAGE (not just the plugin UI), so a
 // failure is always visible even after the plugin panel closes.
@@ -35,8 +35,8 @@ function hexToRgb(hex) {
 function ui(msg, type) { try { figma.ui.postMessage({ type: type || "log", msg }); } catch (e) {} }
 function ensureReportPage() {
   if (reportPage) return;
-  reportPage = figma.root.children.find(p => p.name === "Build Report v6") || figma.createPage();
-  reportPage.name = "Build Report v6";
+  reportPage = figma.root.children.find(p => p.name === "Build Report v7") || figma.createPage();
+  reportPage.name = "Build Report v7";
 }
 function step(msg) {
   ui(msg);
@@ -74,7 +74,7 @@ function textNode(chars, size, weight, colorVar) {
     try { await figma.loadFontAsync({ family: "Inter", style: "Regular" }); FAM = "Inter"; }
     catch (e) { errors.push("Inter fallback: " + e); }
     ensureReportPage();
-    step("START v6 (font-first, live report)");
+    step("START v7 (font-first, live report)");
 
     const page = figma.root.children[0];
     for (const child of [...page.children]) child.remove();
@@ -123,11 +123,28 @@ function textNode(chars, size, weight, colorVar) {
         ["企业档案，帮你整理好", 88, 700, "color.neutral.white", 96, 1420, "layer:title"],
         ["会员空间平台", 32, 500, "color.brand.secondary", 96, 1770, "layer:brand"]
       ];
+      const propNames = {};
       for (const [chars, size, weight, colorVar, x, y, name] of layers) {
         const t = textNode(chars, size, weight, colorVar);
         t.x = x; t.y = y; t.name = name;
         master.appendChild(t);
       }
+      // expose the 3 variable text layers as component properties (official API)
+      // returns names suffixed with #<id>; bind child via componentPropertyReferences
+      const layerProps = [
+        ["layer:digit", "Digit", "7"],
+        ["layer:date", "Date", "T-7"],
+        ["layer:title", "Title", "企业档案，帮你整理好"]
+      ];
+      for (const [layerName, propLabel, def] of layerProps) {
+        try {
+          const child = master.children.find(c => c.name === layerName);
+          const pname = master.addComponentProperty(propLabel, "TEXT", def);
+          child.componentPropertyReferences = { characters: pname };
+          propNames[layerName] = pname;
+        } catch (e) { err("component property " + layerName + ": " + e); }
+      }
+      master.setPluginData("prop_names", JSON.stringify(propNames));
       const qr = figma.createRectangle();
       qr.name = "layer:qr";
       qr.x = 852; qr.y = 1692; qr.resize(132, 132);
@@ -147,11 +164,14 @@ function textNode(chars, size, weight, colorVar) {
           inst.name = "Instance — " + node.date;
           inst.x = 200 + instCount * 1250;
           inst.y = 200;
-          for (const child of inst.children) {
-            if (child.name === "layer:digit") child.characters = node.digit;
-            if (child.name === "layer:date") child.characters = node.date;
-            if (child.name === "layer:title") child.characters = node.title;
-          }
+          try {
+            const pn = JSON.parse(master.getPluginData("prop_names") || "{}");
+            const patch = {};
+            if (pn["layer:digit"]) patch[pn["layer:digit"]] = node.digit;
+            if (pn["layer:date"]) patch[pn["layer:date"]] = node.date;
+            if (pn["layer:title"]) patch[pn["layer:title"]] = node.title;
+            if (Object.keys(patch).length) inst.setProperties(patch);
+          } catch (e) { err("instance props " + node.key + ": " + e); }
           page.appendChild(inst);
           instCount++;
           step("instance " + node.key + " done");
