@@ -1,4 +1,4 @@
-// S4-BRAND-010 Countdown Poster Builder — Figma plugin v7 (robust).
+// S4-BRAND-010 Countdown Poster Builder — Figma plugin v8 (robust).
 // Builds 1 master component + 4 instances + 8 render frames + a build report.
 // Every step logs to the Build Report PAGE (not just the plugin UI), so a
 // failure is always visible even after the plugin panel closes.
@@ -35,8 +35,8 @@ function hexToRgb(hex) {
 function ui(msg, type) { try { figma.ui.postMessage({ type: type || "log", msg }); } catch (e) {} }
 function ensureReportPage() {
   if (reportPage) return;
-  reportPage = figma.root.children.find(p => p.name === "Build Report v7") || figma.createPage();
-  reportPage.name = "Build Report v7";
+  reportPage = figma.root.children.find(p => p.name === "Build Report v8") || figma.createPage();
+  reportPage.name = "Build Report v8";
 }
 function step(msg) {
   ui(msg);
@@ -74,7 +74,7 @@ function textNode(chars, size, weight, colorVar) {
     try { await figma.loadFontAsync({ family: "Inter", style: "Regular" }); FAM = "Inter"; }
     catch (e) { errors.push("Inter fallback: " + e); }
     ensureReportPage();
-    step("START v7 (font-first, live report)");
+    step("START v8 (font-first, live report)");
 
     const page = figma.root.children[0];
     for (const child of [...page.children]) child.remove();
@@ -144,12 +144,12 @@ function textNode(chars, size, weight, colorVar) {
           propNames[layerName] = pname;
         } catch (e) { err("component property " + layerName + ": " + e); }
       }
-      master.setPluginData("prop_names", JSON.stringify(propNames));
+      try { master.setPluginData("prop_names", JSON.stringify(propNames)); } catch (e) {}
       const qr = figma.createRectangle();
       qr.name = "layer:qr";
       qr.x = 852; qr.y = 1692; qr.resize(132, 132);
       qr.fills = [{ type: "SOLID", color: hexToRgb("#FFFFFF") }];
-      qr.setPluginData("placeholder_url", "https://example.invalid/placeholder-qr");
+      try { qr.setPluginData("placeholder_url", "https://example.invalid/placeholder-qr"); } catch (e) {}
       master.appendChild(qr);
       page.appendChild(master);
       step("master done");
