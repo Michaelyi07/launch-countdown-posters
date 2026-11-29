@@ -7,14 +7,14 @@
 | 路径 | 内容 |
 |---|---|
 | `evidence/t7-portrait-1080x1920-v1.png` 等 8 个 | 8 张倒计时海报 PNG（精确尺寸、sRGB） |
-| `evidence/*-v1-edit.png` 8 个 | 母版修改后的 8 张前后对比截图（AC2） |
+| the eight -v1-edit PNGs in evidence/ 8 个 | 母版修改后的 8 张前后对比截图（AC2） |
 | `master/poster.html` | 母版源文件：CSS 自定义属性驱动，改母版变量→全部实例重渲染同步 |
 | `Countdown Posters — Master and 4 Instances.fig` | **交付的 Figma 源文件**（77,702 bytes；ZIP/fig-kiwi 合法格式，内含 canvas.fig + thumbnail + meta.json；内嵌缩略图逐字显示 `FINAL done, errors=0 master=1 instances=4 frames=8`） |
 | `fig_build/{code.js,manifest.json,spec.json,ui.html}` | 生成该 .fig 的插件包（v9；manifest 含 id，兼容 Figma 126.x），可用于重建 |
 | `evidence/how_to_edit_digits_and_dates.pdf` | 1 页运营改字说明 |
 | `tools/render_all.py` | 渲染 8 PNG + 8 同步演示图 |
 | `tools/annotate_measure.py` | 生成 8 张标注测量截图（绿色框选数字像素带 + 高度百分比文字 + 左侧刻度尺） |
-| `evidence/*-v1-measured.png` | 8 张标注测量截图（AC3 明文要求） |
+| the eight -v1-measured PNGs in evidence/ | 8 张标注测量截图（AC3 明文要求） |
 | `tools/verify_gates.py` | 18 项交付闸 |
 | `verification/` | 真实运行日志 |
 
@@ -36,7 +36,7 @@
 ## 验收标准对照
 
 1. 8 PNG，尺寸精确（1080×1920 / 1080×1080）、sRGB、文件名 `<node>-<orientation>-<size>-v1.png` — `verify_gates.py` 的 `file_count / dimensions_exact / filename_convention / srgb_png_chunks`
-2. 改母版→4 实例同步（前后截图）— `master/poster.html` 的 CSS 变量继承 + `evidence/*-v1-edit.png` 8 张（真实修改 `--master-bg` 与 `--brand-accent` 后重渲染），Figma 内通过组件继承原生实现
+2. 改母版→4 实例同步（前后截图）— `master/poster.html` 的 CSS 变量继承 + the eight -v1-edit PNGs in evidence/ 8 张（真实修改 `--master-bg` 与 `--brand-accent` 后重渲染），Figma 内通过组件继承原生实现
 3. 数字高度占画面 30%-40%（附标注测量截图）— canvas 实测字形高度自动锁视口 35%；PNG 像素实测 31.4%-33.0%（闸 `digit_ratio_8/8` 直接从 PNG 橙色像素带测量，不依赖 geo_reports.json）
 4. 主标题 ≤12 字、无真实品牌/人物 — 实测最长 10 字；denylist 扫描 0 命中；二维码为 `example.invalid` 占位
 

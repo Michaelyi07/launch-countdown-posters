@@ -5,3 +5,4 @@ __pycache__/
 .playwright-cli/
 *.log
 !verification/*.log
+evidence/submit_*.py
