@@ -10,6 +10,8 @@
   "date": "T-7",
   "title": "企业档案，帮你整理好",
   "title_len": 10,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 852,
   "glyph_height_px": 639,
@@ -19,7 +21,7 @@
   "master_edit": false,
   "font_family": "\"Noto Sans SC\", sans-serif",
   "png": "t7-portrait-1080x1920-v1.png",
-  "sha256": "8b7a228068db4d59b0f4b5e7bf049a7d66c9beb06a6b0c95334ce777f5164aec"
+  "sha256": "daf6e14cb0cafa82356c00c5435c09a3484613f73f4e89a5c4e55fe1a01f320c"
  },
  "t7_square": {
   "node": "t7",
@@ -32,6 +34,8 @@
   "date": "T-7",
   "title": "企业档案，帮你整理好",
   "title_len": 10,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 460,
   "glyph_height_px": 345,
@@ -41,7 +45,7 @@
   "master_edit": false,
   "font_family": "\"Noto Sans SC\", sans-serif",
   "png": "t7-square-1080x1080-v1.png",
-  "sha256": "b98ebeae87e682479dab7f4e2ee376e0216ec263dc82a55aaa88f4babe79511d"
+  "sha256": "bfe6ee87b6cea23306b1bfacefc10ba9ff33b5c166a2dd90d1dbec2d66913b13"
  },
  "t3_portrait": {
   "node": "t3",
@@ -54,6 +58,8 @@
   "date": "T-3",
   "title": "资源对接，从需求开始",
   "title_len": 10,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 819,
   "glyph_height_px": 640,
@@ -63,7 +69,7 @@
   "master_edit": false,
   "font_family": "\"Noto Sans SC\", sans-serif",
   "png": "t3-portrait-1080x1920-v1.png",
-  "sha256": "3722c9732bd1601a4a4271b3d439ed3e7953702817f39818e74824789fa01a8e"
+  "sha256": "162f8271cced5ac0ceb2d42d34e7e7954995583dc751cf06663f255d59e1d08f"
  },
  "t3_square": {
   "node": "t3",
@@ -76,6 +82,8 @@
   "date": "T-3",
   "title": "资源对接，从需求开始",
   "title_len": 10,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 442,
   "glyph_height_px": 345,
@@ -85,7 +93,7 @@
   "master_edit": false,
   "font_family": "\"Noto Sans SC\", sans-serif",
   "png": "t3-square-1080x1080-v1.png",
-  "sha256": "d81803b336d54cbcd551e31e4e0b6468428bc5a88744743ff811e8a76a93d4ba"
+  "sha256": "86e3524d363eedf428aa7b7b1c50e6dffa08f0993023b7dafed7446f7e25d069"
  },
  "t1_portrait": {
   "node": "t1",
@@ -98,6 +106,8 @@
   "date": "T-1",
   "title": "活动与管家，明天见",
   "title_len": 9,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 852,
   "glyph_height_px": 639,
@@ -107,7 +117,7 @@
   "master_edit": false,
   "font_family": "\"Noto Sans SC\", sans-serif",
   "png": "t1-portrait-1080x1920-v1.png",
-  "sha256": "2f0313a06a5edca62cf21efc89ea52f3fbf1057aad06f9c0a08b17476b1cb834"
+  "sha256": "a396f5f20b577f99d9896bb20cb1f67fc055cb462121fdd4be8ee59ee2eab361"
  },
  "t1_square": {
   "node": "t1",
@@ -120,6 +130,8 @@
   "date": "T-1",
   "title": "活动与管家，明天见",
   "title_len": 9,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 460,
   "glyph_height_px": 345,
@@ -129,7 +141,7 @@
   "master_edit": false,
   "font_family": "\"Noto Sans SC\", sans-serif",
   "png": "t1-square-1080x1080-v1.png",
-  "sha256": "ddcc8ca09ffe7eba8772853fd7d8b37f0c71c65bf5e1eca5bb5cf59ebf963d00"
+  "sha256": "b411e6430c57d7a3245e515f02fddb06210550994f7827da1c45ef2de070a600"
  },
  "launch_portrait": {
   "node": "launch",
@@ -142,6 +154,8 @@
   "date": "上线当天",
   "title": "会员空间平台今天上线",
   "title_len": 10,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 819,
   "glyph_height_px": 640,
@@ -151,7 +165,7 @@
   "master_edit": false,
   "font_family": "\"Noto Sans SC\", sans-serif",
   "png": "launch-portrait-1080x1920-v1.png",
-  "sha256": "07638d946052126dfa1de2a12c3130328df98c5a7e4bc1b4445bffd7267aa3ae"
+  "sha256": "0d13aab7263706a6e23f55129aa0e377b73fa9e773d52d3dc1c3581a80c15594"
  },
  "launch_square": {
   "node": "launch",
@@ -164,6 +178,8 @@
   "date": "上线当天",
   "title": "会员空间平台今天上线",
   "title_len": 10,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 442,
   "glyph_height_px": 345,
@@ -173,7 +189,7 @@
   "master_edit": false,
   "font_family": "\"Noto Sans SC\", sans-serif",
   "png": "launch-square-1080x1080-v1.png",
-  "sha256": "0bc9002781851d7029bd2ad3eee4bf84747f350ed80d1be51347ecb54b6da74a"
+  "sha256": "21a7814bb39429b3dde90df51c99f039f5dcadcab1d288f1336f9c1183bdc45d"
  },
  "t7_portrait_edit": {
   "node": "t7",
@@ -186,6 +202,8 @@
   "date": "T-7",
   "title": "企业档案，帮你整理好",
   "title_len": 10,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 852,
   "glyph_height_px": 639,
@@ -207,6 +225,8 @@
   "date": "T-7",
   "title": "企业档案，帮你整理好",
   "title_len": 10,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 460,
   "glyph_height_px": 345,
@@ -228,6 +248,8 @@
   "date": "T-3",
   "title": "资源对接，从需求开始",
   "title_len": 10,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 819,
   "glyph_height_px": 640,
@@ -249,6 +271,8 @@
   "date": "T-3",
   "title": "资源对接，从需求开始",
   "title_len": 10,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 442,
   "glyph_height_px": 345,
@@ -270,6 +294,8 @@
   "date": "T-1",
   "title": "活动与管家，明天见",
   "title_len": 9,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 852,
   "glyph_height_px": 639,
@@ -291,6 +317,8 @@
   "date": "T-1",
   "title": "活动与管家，明天见",
   "title_len": 9,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 460,
   "glyph_height_px": 345,
@@ -312,6 +340,8 @@
   "date": "上线当天",
   "title": "会员空间平台今天上线",
   "title_len": 10,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 819,
   "glyph_height_px": 640,
@@ -333,6 +363,8 @@
   "date": "上线当天",
   "title": "会员空间平台今天上线",
   "title_len": 10,
+  "title_lines": 1,
+  "title_single_line": true,
   "qr_url": "https://example.invalid/placeholder-qr",
   "font_size_px": 442,
   "glyph_height_px": 345,

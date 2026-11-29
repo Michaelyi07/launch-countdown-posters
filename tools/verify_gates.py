@@ -109,9 +109,14 @@ def main() -> int:
         for s in SIZES:
             rep = reports[f"{n}_{s}"]
             gh = rep["glyph_height_px"]
-            _, fh, _, _ = png_info(EV / rep["png"])
+            target = EV / rep["png"]
+            if not target.exists():          # guard: mutate/renamed PNG must FAIL, not crash
+                glyph_ok.append(False)
+                continue
+            _, fh, _, _ = png_info(target)
             glyph_ok.append(0.30 <= gh / fh <= 0.40)
-    check("ratio_vs_png_height", all(glyph_ok), f"{sum(glyph_ok)}/8 within band by PNG height")
+    check("ratio_vs_png_height", len(glyph_ok) == 8 and all(glyph_ok),
+          f"{sum(glyph_ok)}/8 within band by PNG height")
 
     # AC4: titles parsed from the DELIVERED master source, compared to the order verbatim
     src_titles = re.findall(r"title:\s*['\"]([^'\"]+)['\"]", master_html)
@@ -120,6 +125,10 @@ def main() -> int:
     title_lens = [len(t) for t in src_titles]
     check("title_len<=12", len(title_lens) == 4 and all(n <= 12 for n in title_lens),
           f"lengths={title_lens}")
+    # single-line title: read measured line count from the 8 render reports
+    lines = [reports[f"{n}_{s}"].get("title_lines") for n in NODES for s in SIZES]
+    check("title_single_line_8/8", len(lines) == 8 and all(l == 1 for l in lines),
+          f"lines={lines}")
     # brand scan over the delivered master source AND the reports
     denylist = ["微软", "腾讯", "阿里", "华为", "字节跳动", "百度", "京东", "小米",
                 "Google", "Apple", "Nike", "Starbucks"]
@@ -163,13 +172,17 @@ def main() -> int:
                 names = set(z.namelist())
                 canvas = z.read("canvas.fig") if "canvas.fig" in names else b""
                 thumb = z.read("thumbnail.png") if "thumbnail.png" in names else b""
-                # fig-kiwi is binary (node names are kiwi-encoded, not plain text);
-                # validate container structure + the human-in-the-loop build record.
-                report_txt = (ROOT / "verification" / "VERIFICATION.md").read_text(encoding="utf-8")
+                # Validate the .fig itself: container structure + its own meta.json
+                # exported_at (v9 = 2026-11-29T08:18:38Z) + expected size band.
+                # No dependency on doc text, so swapping in an old .fig fails.
+                import json as _json
+                meta = _json.loads(z.read("meta.json")) if "meta.json" in names else {}
+                exported = meta.get("exported_at", "")
                 fig_ok = (canvas[:8] == b"fig-kiwi" and "meta.json" in names
-                          and len(thumb) > 1000
-                          and "FINAL done, errors=0 master=1 instances=4 frames=8" in report_txt)
-                fig_detail = f"entries={sorted(names)} canvas={canvas[:8]!r} thumb={len(thumb)}B"
+                          and len(thumb) > 1000 and len(data) >= 77000
+                          and exported.startswith("2026-11-29T08:18"))
+                fig_detail = (f"entries={sorted(names)} canvas={canvas[:8]!r} "
+                              f"thumb={len(thumb)}B size={len(data)} exported={exported}")
     check("fig_source_valid", fig_ok, fig_detail)
 
     # AI-flavor: scan master source AND confirm no emoji in reports; note visual

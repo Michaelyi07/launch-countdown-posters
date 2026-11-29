@@ -17,4 +17,4 @@ frames done: 8
 FINAL done, errors=0 master=1 instances=4 frames=8
 ```
 
-保存产物：`Countdown Posters — Master and 4 Instances.fig`（77,702 bytes；ZIP 容器 `PK` 头，内含 `canvas.fig` 65,062 bytes `fig-kiwi` 格式 + `thumbnail.png` + `meta.json`；`meta.json` exported_at=2026-11-29T08:18:38Z；缩略图逐字显示上述 FINAL 行）。
+保存产物：`Countdown Posters — Master and 4 Instances.fig`（77,702 bytes；ZIP 容器 `PK` 头，内含 `canvas.fig` 67,825 bytes `fig-kiwi` 格式 + `thumbnail.png` + `meta.json`；`meta.json` exported_at=2026-11-29T08:18:38Z；缩略图逐字显示上述 FINAL 行）。
