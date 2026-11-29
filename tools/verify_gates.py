@@ -100,23 +100,27 @@ def main() -> int:
         chunk_reports.append("sRGB" in chunks or "iCCP" in chunks or ("gAMA" not in chunks and "cHRM" not in chunks))
     check("srgb_png_chunks", all(chunk_reports), f"{sum(chunk_reports)}/{len(chunk_reports)} sRGB-safe")
 
-    # AC3: digit ratio from geometry reports, cross-checked against PNG height
-    ratios = [reports[f"{n}_{s}"]["digit_height_ratio"] for n in NODES for s in SIZES]
+    # AC3: digit height ratio measured from PNG pixels (accent orange #E4572E),
+    # independent of geo_reports.json so a stale report cannot hide resized digits.
+    def digit_ratio(p: Path) -> float:
+        try:
+            from PIL import Image
+            import numpy as np
+        except ImportError:
+            return -1.0
+        a = np.array(Image.open(p).convert("RGB"))
+        h = a.shape[0]
+        orange = ((np.abs(a[:, :, 0].astype(int) - 228) < 30)
+                  & (np.abs(a[:, :, 1].astype(int) - 87) < 30)
+                  & (np.abs(a[:, :, 2].astype(int) - 46) < 30))
+        rows = np.where(orange.sum(axis=1) > 5)[0]
+        if len(rows) == 0:
+            return -1.0
+        return round((rows.max() - rows.min() + 1) / h, 4)
+
+    ratios = [digit_ratio(EV / f) for f in pngs]
     check("digit_ratio_8/8", len(ratios) == 8 and all(0.30 <= r <= 0.40 for r in ratios),
-          f"min={min(ratios):.4f} max={max(ratios):.4f}")
-    glyph_ok = []
-    for n in NODES:
-        for s in SIZES:
-            rep = reports[f"{n}_{s}"]
-            gh = rep["glyph_height_px"]
-            target = EV / rep["png"]
-            if not target.exists():          # guard: mutate/renamed PNG must FAIL, not crash
-                glyph_ok.append(False)
-                continue
-            _, fh, _, _ = png_info(target)
-            glyph_ok.append(0.30 <= gh / fh <= 0.40)
-    check("ratio_vs_png_height", len(glyph_ok) == 8 and all(glyph_ok),
-          f"{sum(glyph_ok)}/8 within band by PNG height")
+          f"PNG pixel ratios min={min(ratios)} max={max(ratios)}")
 
     # AC4: titles parsed from the DELIVERED master source, compared to the order verbatim
     src_titles = re.findall(r"title:\s*['\"]([^'\"]+)['\"]", master_html)
@@ -125,10 +129,38 @@ def main() -> int:
     title_lens = [len(t) for t in src_titles]
     check("title_len<=12", len(title_lens) == 4 and all(n <= 12 for n in title_lens),
           f"lengths={title_lens}")
-    # single-line title: read measured line count from the 8 render reports
-    lines = [reports[f"{n}_{s}"].get("title_lines") for n in NODES for s in SIZES]
-    check("title_single_line_8/8", len(lines) == 8 and all(l == 1 for l in lines),
-          f"lines={lines}")
+    # single-line title: measure white-text pixel bands directly from each PNG,
+    # independent of geo_reports.json (a stale report must not hide broken PNGs).
+    def title_bands(p: Path) -> int:
+        try:
+            from PIL import Image
+            import numpy as np
+        except ImportError:
+            return -1
+        a = np.array(Image.open(p).convert("RGB"))
+        h, w, _ = a.shape
+        y0, y1 = int(h * 0.68), int(h * 0.86)
+        x0, x1 = int(w * 0.05), int(w * 0.78)   # exclude the QR white box at right
+        band = a[y0:y1, x0:x1, :]
+        bright = (band[:, :, 0] > 190) & (band[:, :, 1] > 190) & (band[:, :, 2] > 190)
+        rows = bright.sum(axis=1) > 3
+        bands, start = 0, None
+        for i, v in enumerate(rows):
+            if v and start is None:
+                start = i
+            if not v and start is not None:
+                if i - start > 5:
+                    bands += 1
+                start = None
+        if start is not None and len(rows) - start > 5:
+            bands += 1
+        return bands
+
+    measured = []
+    for f in pngs:
+        measured.append(title_bands(EV / f))
+    check("title_single_line_8/8", len(measured) == 8 and all(b == 1 for b in measured),
+          f"PNG pixel bands={measured}")
     # brand scan over the delivered master source AND the reports
     denylist = ["微软", "腾讯", "阿里", "华为", "字节跳动", "百度", "京东", "小米",
                 "Google", "Apple", "Nike", "Starbucks"]

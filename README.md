@@ -13,12 +13,12 @@
 | `fig_build/{code.js,manifest.json,spec.json,ui.html}` | 生成该 .fig 的插件包（v9；manifest 含 id，兼容 Figma 126.x），可用于重建 |
 | `evidence/how_to_edit_digits_and_dates.pdf` | 1 页运营改字说明 |
 | `tools/render_all.py` | 渲染 8 PNG + 8 同步演示图 |
-| `tools/verify_gates.py` | 17 项交付闸 |
+| `tools/verify_gates.py` | 16 项交付闸 |
 | `verification/` | 真实运行日志 |
 
 ## 运营改字（无需设计软件）
 
-`python tools/render_all.py` 前编辑 `master/poster.html` 内 `NODES` 表的 `digit/date/title`；数字高度由 canvas 实测自动锁定在画面 35%（30%-40% 区间）。详见 1 页 PDF。
+`python tools/render_all.py` 前编辑 `master/poster.html` 内 `NODES` 表的 `digit/date/title`；数字高度由 canvas 实测自动锁定在视口 35%，交付 PNG 实测 31.4%-33.0%（30%-40% 区间）。详见 1 页 PDF。
 
 ## Figma 人机协作（.fig 已生成并交付）
 
@@ -35,7 +35,7 @@
 
 1. 8 PNG，尺寸精确（1080×1920 / 1080×1080）、sRGB、文件名 `<node>-<orientation>-<size>-v1.png` — `verify_gates.py` 的 `file_count / dimensions_exact / filename_convention / srgb_png_chunks`
 2. 改母版→4 实例同步（前后截图）— `master/poster.html` 的 CSS 变量继承 + `evidence/*-v1-edit.png` 8 张（真实修改 `--master-bg` 与 `--brand-accent` 后重渲染），Figma 内通过组件继承原生实现
-3. 数字高度占画面 30%-40% — canvas 实测字形高度自动锁 35%；实测 min=0.3501、max=0.3506；附几何报告 `evidence/geo_reports.json`
+3. 数字高度占画面 30%-40% — canvas 实测字形高度自动锁视口 35%；PNG 像素实测 31.4%-33.0%（闸 `digit_ratio_8/8` 直接从 PNG 橙色像素带测量，不依赖 geo_reports.json）
 4. 主标题 ≤12 字、无真实品牌/人物 — 实测最长 10 字；denylist 扫描 0 命中；二维码为 `example.invalid` 占位
 
 ## 视觉规范
