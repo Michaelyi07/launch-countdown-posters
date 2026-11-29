@@ -1,4 +1,4 @@
-// S4-BRAND-010 Countdown Poster Builder — Figma plugin v3 (robust).
+// S4-BRAND-010 Countdown Poster Builder — Figma plugin v4 (robust).
 // Builds 1 master component + 4 instances + 8 render frames + a build report.
 // Every step logs to the Build Report PAGE (not just the plugin UI), so a
 // failure is always visible even after the plugin panel closes.
@@ -33,26 +33,30 @@ function hexToRgb(hex) {
   return { r: parseInt(h.slice(0, 2), 16) / 255, g: parseInt(h.slice(2, 4), 16) / 255, b: parseInt(h.slice(4, 6), 16) / 255 };
 }
 function ui(msg, type) { try { figma.ui.postMessage({ type: type || "log", msg }); } catch (e) {} }
+function ensureReportPage() {
+  if (reportPage) return;
+  reportPage = figma.root.children.find(p => p.name === "Build Report v4") || figma.createPage();
+  reportPage.name = "Build Report v4";
+}
 function step(msg) {
   ui(msg);
   try {
-    if (!reportPage) {
-      reportPage = figma.root.children.find(p => p.name === "Build Report v3") || figma.createPage();
-      reportPage.name = "Build Report v3";
-    }
+    ensureReportPage();
     if (!reportText) {
       reportText = figma.createText();
-      const f = FAM ? { family: FAM, style: "Regular" } : { family: "Roboto", style: "Regular" };
-      reportText.fontName = f;
-      reportText.fontSize = 24;
-      reportText.x = 100; reportText.y = 100;
+      const f = FAM ? { family: FAM, style: "Regular" } : { family: "Inter", style: "Regular" };
+      try { reportText.fontName = f; } catch (e) {}
+      reportText.fontSize = 28;
+      reportText.x = 40; reportText.y = 40;
       reportPage.appendChild(reportText);
     }
     reportText.characters = (reportText.characters || "") + "\n" + msg;
+    try { figma.currentPage = reportPage; } catch (e) {}
   } catch (e) {
     errors.push("report-step " + msg + ": " + e);
   }
 }
+function yieldMain() { return new Promise(r => setTimeout(r, 30)); }
 function err(msg) { errors.push(msg); step("ERR " + msg); ui(msg, "fail"); }
 
 function textNode(chars, size, weight, colorVar) {
@@ -66,7 +70,8 @@ function textNode(chars, size, weight, colorVar) {
 
 (async function build() {
   try {
-    step("START v3 robust (font-fallback + live log)");
+    ensureReportPage();
+    step("START v4 (report page forced + yield)");
     const page = figma.root.children[0];
     for (const child of [...page.children]) child.remove();
     page.name = "Countdown Components";
@@ -151,6 +156,7 @@ function textNode(chars, size, weight, colorVar) {
           page.appendChild(inst);
           instCount++;
           step("instance " + node.key + " done");
+          await yieldMain();
         } catch (e) { err("instance " + node.key + ": " + e); }
       }
     }
@@ -188,6 +194,7 @@ function textNode(chars, size, weight, colorVar) {
           renders.appendChild(frame);
           frameCount++;
         } catch (e) { err("frame " + node.key + "/" + sp.key + ": " + e); }
+        await yieldMain();
       }
     }
     step("frames done: " + frameCount);
